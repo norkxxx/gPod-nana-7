@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+refs/
+release/
+*.blend1
+*.user
+*.suo
+*.log
+*.pdb
+.DS_Store
+Thumbs.db
+Music/
+Presets/
