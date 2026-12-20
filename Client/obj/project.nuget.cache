@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "06Usc5/HC6M=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\kille\\Downloads\\gPod-nana-7-v1.0.1-source\\gPod\\Client\\gPod.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\kille\\.nuget\\packages\\taglibsharp\\2.3.0\\taglibsharp.2.3.0.nupkg.sha512",
+    "C:\\Users\\kille\\.nuget\\packages\\netstandard.library.ref\\2.1.0\\netstandard.library.ref.2.1.0.nupkg.sha512"
+  ],
+  "logs": []
+}

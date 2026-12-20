@@ -12,9 +12,13 @@ namespace Nana
         readonly Plugin app;
         readonly Deck deck;
         readonly Texture2D face;
+        Texture2D cover;
+        Track coverTrack;
         readonly ConfigEntry<int> xShift, yShift;
         readonly Vector3[] corners = new Vector3[4];
         readonly float[] spectrum = new float[128];
+        bool spectrumFailed;
+        string drawError;
         GameObject veil;
         public bool Visible
         {
@@ -95,6 +99,7 @@ namespace Nana
                 Object.Destroy(veil);
             if (face)
                 Object.Destroy(face);
+            if (cover) Object.Destroy(cover);
         }
         static void Box(Rect r, Color color)
         {
@@ -163,7 +168,9 @@ namespace Nana
             var e = Event.current;
             int id = GUIUtility.GetControlID(FocusType.Passive, r);
             if (e.type == EventType.MouseDown && e.button == 0 && r.Contains(e.mousePosition))
+            {
                 GUIUtility.hotControl = id;
+            }
             if (GUIUtility.hotControl == id && (e.type == EventType.MouseDown || e.type == EventType.MouseDrag || e.type == EventType.MouseUp))
             {
                 value = Mathf.Clamp01((e.mousePosition.x - r.x) / r.width);
@@ -206,17 +213,39 @@ namespace Nana
             }
             x = Mathf.Clamp(x + dx, 4, w - 336);
             float y = Mathf.Clamp(bottom - 51 - dy, 4, h - 55);
+            // Informational HUD only: no controls, no full-screen overlay.
             Box(new Rect(x, y, 332, 51), RGB(8, 13, 16, 182));
             Label(new Rect(x + 10, y + 3, 312, 21), deck.Current?.Caption ?? "gPod nana 7", 15, White, TextAnchor.MiddleLeft, false, true);
             Progress(x + 10, y + 23, 312, false);
         }
+        void UpdateCover(Track track)
+        {
+            if (coverTrack == track) return;
+            coverTrack = track;
+            if (cover) { Object.Destroy(cover); cover = null; }
+            if (track?.Cover == null) return;
+            try
+            {
+                var t = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+                if (!ImageConversion.LoadImage(t, track.Cover, true) || t.width > 2048 || t.height > 2048)
+                {
+                    Object.Destroy(t);
+                    return;
+                }
+                t.wrapMode = TextureWrapMode.Clamp;
+                t.filterMode = FilterMode.Bilinear;
+                cover = t;
+            }
+            catch (Exception e) { app.Warn("Album cover: " + e.Message); }
+        }
         public void Draw(bool inGame)
         {
-            if (!Visible && (!inGame || !deck.Playing || Event.current.type != EventType.Repaint))
+            if (!Visible && (!inGame || !deck.Active || Event.current.type != EventType.Repaint))
                 return;
             if (shown != deck.Current)
             {
                 shown = deck.Current;
+                UpdateCover(shown);
                 slideStart = Time.unscaledTime;
             }
             var prev = GUI.matrix;
@@ -234,9 +263,8 @@ namespace Nana
                     return;
                 }
                 float width = Screen.width / scale, height = Screen.height / scale;
-                Box(new Rect(0, 0, width, height), RGB(1, 7, 10, 158));
-                if (page == 2)
-                    DrawHud(scale);
+                // Keep the game inventory visible behind the player.
+                // HUD is an in-raid informational overlay only; do not draw it over the player window.
                 var bounds = new Rect((width - 336) / 2, (height - 640) / 2, 336, 640);
                 if (Event.current.type == EventType.MouseDown && !bounds.Contains(Event.current.mousePosition))
                 {
@@ -254,16 +282,30 @@ namespace Nana
                         page = page >= 3 ? 0 : 3;
                     if (Key(227, 74, 51, 25, "HUD", page == 2, 12))
                         page = page == 2 ? 0 : 2;
-                    if (page == 0)
-                        Main();
-                    else if (page == 1)
-                        Library();
-                    else if (page == 2)
-                        Settings();
-                    else if (page == 3)
-                        EqualizerPage();
-                    else
-                        Presets();
+                    try
+                    {
+                        if (page == 0)
+                            Main();
+                        else if (page == 1)
+                            Library();
+                        else if (page == 2)
+                            Settings();
+                        else if (page == 3)
+                            EqualizerPage();
+                        else
+                            Presets();
+                        drawError = null;
+                    }
+                    catch (Exception ex)
+                    {
+                        // Never leave a blank screen without an actionable log entry.
+                        if (drawError != ex.ToString())
+                        {
+                            drawError = ex.ToString();
+                            app.Warn("Nana.Panel: " + drawError);
+                        }
+                        Label(new Rect(57, 282, 220, 80), "Ошибка интерфейса. См. BepInEx/LogOutput.log", 12, Amber);
+                    }
                     if (GUI.Button(new Rect(124, 515, 88, 89), GUIContent.none, GUIStyle.none))
                     {
                         if (page == 0)
@@ -275,6 +317,14 @@ namespace Nana
                 }
                 finally { GUI.EndGroup(); }
             }
+            catch (Exception ex)
+            {
+                if (drawError != ex.ToString())
+                {
+                    drawError = ex.ToString();
+                    app.Warn("Nana.Panel.Draw: " + drawError);
+                }
+            }
             finally { GUI.matrix = prev; GUI.depth = depth; GUI.color = old; }
         }
         void Main()
@@ -284,14 +334,30 @@ namespace Nana
             Label(new Rect(57, 109, 222, 22), status, 12, Amber, TextAnchor.MiddleLeft, true);
             if (Event.current.type == EventType.Repaint)
             {
-                if (deck.Playing)
-                    deck.Spectrum(spectrum);
+                if (deck.Playing && !spectrumFailed)
+                {
+                    try { deck.Spectrum(spectrum); }
+                    catch (Exception ex)
+                    {
+                        spectrumFailed = true;
+                        app.Warn("Nana.Panel spectrum: " + ex);
+                    }
+                }
                 for (int i = 0; i < 37; i++)
                 {
                     int k = 1 + (i * i) / 12;
                     float h = deck.Playing ? Mathf.Clamp(4 + Mathf.Sqrt(spectrum[k]) * 196, 4, 50) : 3;
                     Box(new Rect(59 + i * 6, 163 - h * .5f, 3.8f, h), i < 26 ? Aqua : Amber);
                 }
+            }
+            if (cover && Event.current.type == EventType.Repaint)
+            {
+                var area = new Rect(145, 111, 84, 76);
+                float ratio = (float)cover.width / cover.height;
+                var image = ratio >= area.width / area.height
+                    ? new Rect(area.x, area.y + (area.height - area.width / ratio) / 2, area.width, area.width / ratio)
+                    : new Rect(area.x + (area.width - area.height * ratio) / 2, area.y, area.height * ratio, area.height);
+                GUI.DrawTexture(image, cover, ScaleMode.ScaleToFit);
             }
             Label(new Rect(58, 193, 220, 26), track?.Title ?? "Music/", 18, White, TextAnchor.MiddleLeft, true, true);
             Label(new Rect(58, 220, 220, 21), track?.Artist, 15, Aqua, TextAnchor.MiddleLeft, false, true);

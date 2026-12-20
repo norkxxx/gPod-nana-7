@@ -1,0 +1,11 @@
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\bin\Release\net10.0\gPod.Server.dll
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\bin\Release\net10.0\gPod.Server.pdb
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\gPod.Server.csproj.AssemblyReference.cache
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\gPod.Server.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\gPod.Server.AssemblyInfoInputs.cache
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\gPod.Server.AssemblyInfo.cs
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\gPod.Server.csproj.CoreCompileInputs.cache
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\gPod.Server.dll
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\refint\gPod.Server.dll
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\gPod.Server.pdb
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Server\obj\Release\net10.0\ref\gPod.Server.dll

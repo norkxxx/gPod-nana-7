@@ -12,7 +12,7 @@ namespace Nana
     {
         readonly Plugin app;
         readonly GameObject speaker;
-        readonly AudioSource source;
+        AudioSource source;
         readonly ConfigEntry<float> vol;
         readonly ConfigEntry<string> last;
         readonly ConfigEntry<bool> shuffle, repeat;
@@ -43,8 +43,8 @@ namespace Nana
         }
         public bool Active => Playing || Loading || Paused;
         public bool SuppressMusic => Playing || (Loading && heard);
-        public float Elapsed => source.clip ? source.time : 0;
-        public float Length => source.clip ? source.clip.length : 0;
+        public float Elapsed => source && source.clip ? source.time : 0;
+        public float Length => source && source.clip ? source.clip.length : 0;
         public bool Shuffle
         {
             get => shuffle.Value;
@@ -60,13 +60,15 @@ namespace Nana
         }
         public float Volume
         {
-            get => source.volume; set => source.volume = Mathf.Clamp01(value);
+            get => source ? source.volume : (vol != null ? vol.Value : .23f);
+            set { if (source) source.volume = Mathf.Clamp01(value); }
         }
         public Deck(Plugin p)
         {
             app = p;
             index = new LibraryIndex(p.Root);
-            speaker = new GameObject("gPod nana 7 / local audio");
+            // BepInEx plugin host survives scene changes; scene-owned objects may not.
+            speaker = new GameObject("gPod nana 7 - persistent audio");
             UnityEngine.Object.DontDestroyOnLoad(speaker);
             source = speaker.AddComponent<AudioSource>();
             source.playOnAwake = false;
@@ -82,7 +84,30 @@ namespace Nana
             repeat = p.Config.Bind("Player", "RepeatTrack", false);
             Poll();
         }
-        public void Spectrum(float[] values) => source.GetSpectrumData(values, 0, FFTWindow.BlackmanHarris);
+        bool EnsureSource()
+        {
+            if (source) return true;
+            if (!speaker)
+            {
+                app.Warn("Audio host destroyed; cannot recreate AudioSource");
+                return false;
+            }
+            source = speaker.AddComponent<AudioSource>();
+            if (!source)
+            {
+                app.Warn("AudioSource creation failed");
+                return false;
+            }
+            source.playOnAwake = false;
+            source.spatialBlend = 0;
+            source.loop = false;
+            source.priority = 150;
+            source.dopplerLevel = 0;
+            source.volume = vol != null ? vol.Value : .23f;
+            app.Warn("AudioSource recreated after Unity destroyed the previous component");
+            return true;
+        }
+        public void Spectrum(float[] values) { if (source) source.GetSpectrumData(values, 0, FFTWindow.BlackmanHarris); }
         public void Save()
         {
             try
@@ -90,7 +115,7 @@ namespace Nana
                 vol.Value = Volume;
                 Eq.Save();
             }
-            catch (Exception e) { app.Warn("Cannot save settings: " + e.Message); }
+            catch (Exception e) { app.Warn("Cannot save settings: " + e); }
         }
         public void Scan() => nextScan = 0;
         public void Poll()
@@ -156,12 +181,14 @@ namespace Nana
                 Stop();
             else if (Playing)
             {
+                if (!EnsureSource()) { Fail("AudioSource unavailable on pause"); return; }
                 source.Pause();
                 Paused = true;
                 Playing = false;
             }
             else if (Paused)
             {
+                if (!EnsureSource()) { Fail("AudioSource unavailable on resume"); return; }
                 source.UnPause();
                 Paused = false;
                 Playing = true;
@@ -177,7 +204,7 @@ namespace Nana
         }
         public void Seek(float f)
         {
-            if (source.clip)
+            if (source && source.clip)
                 source.time = Mathf.Clamp(f * Length, 0, Math.Max(0, Length - .05f));
         }
         int Adjacent(int direction) => Shuffle ? order.Next(List, Index, direction) : (Index + direction + List.Count) % List.Count;
@@ -248,7 +275,9 @@ namespace Nana
                 if (!File.Exists(file))
                     throw new FileNotFoundException(Current.Name);
                 pending = UnityWebRequestMultimedia.GetAudioClip(new Uri(file).AbsoluteUri, codec);
-                ((DownloadHandlerAudioClip)pending.downloadHandler).streamAudio = true;
+                // Do not stream from a request that is disposed on completion.
+                // Streaming used to invalidate the clip before Unity could play it.
+                ((DownloadHandlerAudioClip)pending.downloadHandler).streamAudio = false;
                 pending.timeout = 25;
                 pending.SendWebRequest();
                 tags = Task.Run(() => { var track = new Track(file); track.Tags(); return track; });
@@ -263,7 +292,7 @@ namespace Nana
                 Fail("Timeout");
                 return;
             }
-            if (!pending.isDone || !tags.IsCompleted)
+            if (!pending.isDone || (tags != null && !tags.IsCompleted))
                 return;
             if (!app.OwnsDevice())
             {
@@ -273,20 +302,21 @@ namespace Nana
             try
             {
                 if (pending.result != UnityWebRequest.Result.Success)
-                    throw new IOException(pending.error);
+                    throw new IOException("UnityWebRequest: " + pending.result + "; " + pending.error + "; HTTP " + pending.responseCode + "; " + Current.File);
                 var clip = DownloadHandlerAudioClip.GetContent(pending);
-                if (!clip || !(clip.length > 0) || clip.loadState == AudioDataLoadState.Failed)
+                if (!clip || clip.loadState == AudioDataLoadState.Failed)
                 {
                     if (clip)
                         UnityEngine.Object.Destroy(clip);
-                    throw new IOException("Empty audio clip");
+                    throw new IOException("Audio clip unavailable; state=" + (clip ? clip.loadState.ToString() : "null") + "; file=" + Current.File);
                 }
-                List[Index] = tags.Result;
+                if (tags != null && tags.Status == TaskStatus.RanToCompletion) List[Index] = tags.Result;
                 tags = null;
                 pending.Dispose();
                 pending = null;
-                Eq.Apply();
+                if (!EnsureSource()) throw new IOException("AudioSource unavailable; host=" + (speaker ? "alive" : "destroyed") + "; plugin=" + (app ? "alive" : "destroyed"));
                 source.clip = clip;
+                Eq.Apply();
                 source.Play();
                 started = Time.unscaledTime;
                 Playing = true;
@@ -302,14 +332,11 @@ namespace Nana
         void Fail(string message)
         {
             failures.Add(Current.File);
-            app.Warn(Current.Name + " / " + message);
+            app.Warn("Playback failed: " + Current.Name + "; " + (string.IsNullOrEmpty(message) ? "unknown error" : message));
             Release();
-            retry = List.Exists(t => !failures.Contains(t.File));
-            if (!retry)
-            {
-                heard = false;
-                notice = "Нет читаемых треков";
-            }
+            heard = false;
+            retry = false;
+            notice = "Ошибка загрузки трека (см. LogOutput)";
         }
         public void Update()
         {
@@ -329,6 +356,7 @@ namespace Nana
             }
             if (!Playing || AudioListener.pause)
                 return;
+            if (!EnsureSource()) { Fail("AudioSource unavailable during playback"); return; }
             if (source.isPlaying)
             {
                 heard = true;
@@ -360,7 +388,7 @@ namespace Nana
             if (source)
                 Save();
             Stop();
-            UnityEngine.Object.Destroy(speaker);
+            if (speaker) UnityEngine.Object.Destroy(speaker);
         }
     }
 }

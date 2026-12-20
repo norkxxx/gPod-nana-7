@@ -6,6 +6,7 @@ namespace Nana
     internal sealed class Track
     {
         public readonly string File;
+        public byte[] Cover { get; private set; }
         public string Name => Path.GetFileName(File);
         public string Caption
         {
@@ -78,12 +79,29 @@ namespace Nana
         {
             Title = Caption = Name;
             Artist = Album = "";
+            Cover = null;
             try
             {
                 string artist = "", album = "", title = "";
                 if (!File.EndsWith(".wav", StringComparison.OrdinalIgnoreCase) || !Wave(File, out artist, out album, out title))
                 {
                     using var f = TagLib.File.Create(File, TagLib.ReadStyle.None);
+                    if (File.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var pictures = f.Tag.Pictures;
+                        if (pictures != null)
+                            foreach (var picture in pictures)
+                            {
+                                if (picture?.Data == null) continue;
+                                var bytes = picture.Data.Data;
+                                if (bytes != null && bytes.Length >= 8 && bytes.Length <= 4 * 1024 * 1024)
+                                {
+                                    bool png = bytes[0] == 137 && bytes[1] == 80 && bytes[2] == 78 && bytes[3] == 71;
+                                    bool jpg = bytes[0] == 255 && bytes[1] == 216 && bytes[2] == 255;
+                                    if (png || jpg) { Cover = bytes; break; }
+                                }
+                            }
+                    }
                     artist = Clean(f.Tag.JoinedPerformers);
                     if (artist.Length == 0)
                         artist = Clean(f.Tag.JoinedAlbumArtists);

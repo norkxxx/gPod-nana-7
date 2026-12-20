@@ -1,0 +1,12 @@
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\bin\Release\netstandard2.1\gPod.deps.json
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\bin\Release\netstandard2.1\gPod.dll
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\bin\Release\netstandard2.1\gPod.pdb
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\bin\Release\netstandard2.1\TagLibSharp.dll
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.csproj.AssemblyReference.cache
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.AssemblyInfoInputs.cache
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.AssemblyInfo.cs
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.csproj.CoreCompileInputs.cache
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.csproj.Up2Date
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.dll
+C:\Users\kille\Downloads\gPod-nana-7-v1.0.1-source\gPod\Client\obj\Release\netstandard2.1\gPod.pdb

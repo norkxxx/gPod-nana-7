@@ -263,7 +263,8 @@ namespace Nana
                 return;
             try
             {
-                app.model?.Apply(__result);
+                // Temporary safety fallback: keep 2D item icon; do not mutate pooled 3D prefab.
+                // app.model?.Apply(__result);
             }
             catch (Exception e) { app.Warn("Model: " + e.Message); }
         }

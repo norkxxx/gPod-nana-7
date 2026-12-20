@@ -121,9 +121,20 @@ namespace Nana
                     forward = -forward;
                 g.transform.localRotation = Quaternion.LookRotation(forward, up);
             }
-            var scale = original[0].transform.lossyScale;
-            float mean = Mathf.Max(.0001f, (Math.Abs(scale.x) + Math.Abs(scale.y) + Math.Abs(scale.z)) / 3f);
-            g.transform.localScale = Vector3.one / mean;
+            // Fit the replacement mesh to the original item's actual local bounds.
+            // The previous inverse-world-scale made inventory previews enormous.
+            var target = filter && filter.sharedMesh ? filter.sharedMesh.bounds : new Bounds(Vector3.zero, Vector3.one * .1f);
+            var source = mesh.bounds;
+            float targetSize = Mathf.Max(.001f, target.size.magnitude);
+            float sourceSize = Mathf.Max(.001f, source.size.magnitude);
+            // Inventory 1x1 preview: do not inherit an oversized source prefab.
+            // Clamp the physical mesh to a small handheld object (~45 mm).
+            // Account for the inherited prefab hierarchy scale (including inventory preview).
+            var parentScale = original[0].transform.lossyScale;
+            float worldFactor = Mathf.Max(.0001f, Mathf.Max(Mathf.Abs(parentScale.x), Mathf.Max(Mathf.Abs(parentScale.y), Mathf.Abs(parentScale.z))));
+            float fit = Mathf.Clamp(Mathf.Min(targetSize * .45f, .045f / worldFactor) / sourceSize, .00000001f, 1f);
+            g.transform.localScale = Vector3.one * fit;
+            g.transform.localPosition -= g.transform.localRotation * (source.center * fit);
             g.AddComponent<MeshFilter>().sharedMesh = mesh;
             g.AddComponent<MeshRenderer>().sharedMaterials = mats;
             swaps[root] = new Swap { originals = original, model = g };
