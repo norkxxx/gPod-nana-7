@@ -2,20 +2,20 @@
 
 ![The turquoise gPod nana 7 beside a set of earphones on a field pouch](Media/gPod-cover.png)
 
-**A pocket music player for SPT 4.1.6** · **v1.0.0** · **EFT 0.16.9.5.40743**
+**A pocket music player for SPT 4.1.x** · **v1.0.1** · **EFT 0.16.9.5.40743**
 
 Find a gPod, put it in your rig, and right-click it to play your own music. Take it into a raid and it keeps playing when you close your inventory. Leave it in your stash and you can still listen while you manage your gear or visit the hideout.
 
-[Download the install ZIP](https://github.com/norkxxx/gPod-nana-7/releases/download/v1.0.0/gPod-nana-7-SPT-4.1.6-v1.0.0.zip) · [Русская инструкция](gPod-README-RU.txt) · [Test results](Tests/Results)
+[Releases](https://github.com/norkxxx/gPod-nana-7/releases) · [Русская инструкция](gPod-README-RU.txt) · [Test results](Tests/Results)
 
 > **Test status**  
-> The server passed three isolated SPT 4.1.6 integration runs. The client compiled against the matching API. Live EFT playback, controls, model orientation and HUD placement still need an in-game check. Back up your profile before installing.
+> The same server DLL loaded on SPT 4.1.0 through 4.1.7. The loader accepts `>=4.1.0 <4.2.0`. Future 4.1 patches can still change game or server APIs. Live EFT playback, controls, rendering and HUD placement need an in-game check.
 
 ## Install
 
 1. Close the game and server. Back up `SPT_Runtime/user/profiles`.
-2. Download `gPod-nana-7-SPT-4.1.6-v1.0.0.zip` from Releases.
-3. Extract the archive next to `EscapeFromTarkov.exe`. Merge the `BepInEx` and `SPT_Runtime` directories. Updating from 0.1.0 preserves the item ID, configuration and music.
+2. Use the install archive `gPod-nana-7-SPT-4.1.x-v1.0.1.zip`.
+3. Extract the archive next to `EscapeFromTarkov.exe`. Merge the `BepInEx` and `SPT_Runtime` directories. When updating from 1.0.0, overwrite both mod DLLs in place. Keep your Music, Presets and BepInEx configuration. The item ID is unchanged.
 4. Start the server once. Look for `[gPod] Music` and `[gPod] nana 7 registered` in the log.
 5. Put your music and optional EQ files into the directories below. Start the client through the SPT launcher.
 
@@ -76,13 +76,15 @@ Nine traders buy the player for the equivalent of ₽40,000–70,000. Peacekeepe
 
 ## Build and verification
 
-Use .NET 10 SDK and an SPT 4.1.6 installation. From PowerShell in this repository run
+Use .NET 10 SDK and an SPT 4.1.x installation. From PowerShell in this repository run
 
 ```powershell
 .\Build.ps1 -SPT 'D:\Games\SPT'
 ```
 
-The script verifies the SHA-256 of the public [4.1.6 reference assembly](https://github.com/SP-Tushonka/modules/tree/4.1.6), builds both projects and writes `release/`. Keep the reference assembly out of your game directory. The supplied Blender file, GLB and generator live in `Art/`. The runtime mesh contains 14,861 vertices and 16,476 triangles.
+The script verifies the SHA-256 of the public [4.1.0 reference assembly](https://github.com/SP-Tushonka/modules/tree/4.1.0/project/Shared/Hollowed), builds both projects and writes `release/`. Keep the reference assembly out of your game directory. The supplied Blender file, GLB and generator live in `Art/`. The runtime mesh contains 14,861 vertices and 16,476 triangles.
+
+The server references the 4.1.0 SDK because SPT also checks the Core assembly version. Run `dotnet run --project Tests/Compatibility -c Release` to check the build baseline and allowed patch versions.
 
 Run `dotnet run --project Tests/Tracks.csproj -c Release` with FFmpeg on PATH. The console tests use real files, the production EQ processor and stand-ins for Unity playback and EFT's background music. Optional external preset fixtures and server test details are listed in [Tests/README.md](Tests/README.md).
 

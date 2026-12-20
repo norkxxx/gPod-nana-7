@@ -14,12 +14,12 @@ using Object = UnityEngine.Object;
 
 namespace Nana
 {
-    [BepInPlugin("nork.gpod.nana7", "gPod nana 7", "1.0.0")]
+    [BepInPlugin("nork.gpod.nana7", "gPod nana 7", "1.0.1")]
     [BepInDependency("com.SPT.core", BepInDependency.DependencyFlags.HardDependency)]
     public sealed class Plugin : BaseUnityPlugin
     {
         static Plugin app;
-        readonly Harmony patches = new Harmony("nork.gpod.client.416");
+        readonly Harmony patches = new Harmony("nork.gpod.client");
         internal string Root => Path.GetDirectoryName(Info.Location);
         internal Deck deck;
         internal Panel panel;
@@ -65,7 +65,7 @@ namespace Nana
                         Install(m, nameof(VisualAsync), false);
                 }
                 Hook(typeof(EFT.AssetsManager.AssetPoolObject), "OnGetFromPool", nameof(ResetModel), true);
-                Logger.LogInfo("gPod nana 7 | 1.0.0 | SPT 4.1.6 | Auto-scan Music + Presets");
+                Logger.LogInfo("gPod nana 7 | 1.0.1 | SPT 4.1.x | Auto-scan Music + Presets");
             }
             catch (Exception e) { Logger.LogError(e); enabled = false; }
         }

@@ -1,9 +1,11 @@
-gPod nana 7  /  v1.0.0  /  SPT 4.1.6  /  EFT 0.16.9.5.40743
+gPod nana 7  /  v1.0.1  /  SPT 4.1.x  /  EFT 0.16.9.5.40743
+
+The loader accepts SPT >=4.1.0 <4.2.0. Future patches may change APIs.
 
 INSTALL OR UPDATE
 Close the client and server. Back up SPT_Runtime/user/profiles.
 Extract the two directories into your SPT root next to EscapeFromTarkov.exe.
-When updating from 0.1.0, merge the folders and overwrite the old mod files.
+When updating from 1.0.0, merge both folders and overwrite both mod DLLs.
 Your Music, Presets, item ID and BepInEx settings are preserved.
 
 Check both paths
@@ -47,9 +49,10 @@ Sell a gPod to Skier separately from items priced in roubles.
 TROUBLESHOOTING
 Check the server for [gPod] and the client log BepInEx/LogOutput.log.
 Two DLLs are required, one on the client and one on the server, plus the
-included TagLibSharp and assets. Test first on a spare profile. The server
-was tested on SPT 4.1.6. Live EFT visuals, controls and audio still need a
-gameplay check. Other mods may affect UI positioning or trader behaviour.
+included TagLibSharp and assets. Test first on a spare profile. Server
+startup was verified on SPT 4.1.0 through 4.1.7. Live EFT visuals, controls
+and audio still need a gameplay check. Other mods may affect UI positioning
+or trader behaviour.
 
 UNINSTALL
 Remove gPods from your profile and active offers first. Close the game and

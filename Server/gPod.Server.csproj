@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>Library</OutputType>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -10,9 +10,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Shared.cs"/>
-    <PackageReference Include="SPTushonka.Server.Core" Version="[4.1.6]"/>
-    <PackageReference Include="SPTushonka.Common" Version="[4.1.6]"/>
-    <PackageReference Include="SPTushonka.DI" Version="[4.1.6]"/>
-    <PackageReference Include="SPTushonka.Reflection" Version="[4.1.6]"/>
+    <!-- Target the oldest host. SPT also checks the Core assembly version at load time. -->
+    <PackageReference Include="SPTarkov.Server.Core" Version="[4.1.0]"/>
+    <PackageReference Include="SPTarkov.Common" Version="[4.1.0]"/>
+    <PackageReference Include="SPTarkov.DI" Version="[4.1.0]"/>
+    <PackageReference Include="SPTarkov.Reflection" Version="[4.1.0]"/>
   </ItemGroup>
 </Project>

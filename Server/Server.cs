@@ -36,8 +36,8 @@ public record ModMetadata : IModMetadata
     {
         get; init;
     }
-    public SemanticVersioning.Version Version { get; init; } = new("1.0.0");
-    public SemanticVersioning.Range SptVersion { get; init; } = new("=4.1.6");
+    public SemanticVersioning.Version Version { get; init; } = new("1.0.1");
+    public SemanticVersioning.Range SptVersion { get; init; } = new(">=4.1.0 <4.2.0");
     public List<string>? Incompatibilities
     {
         get; init;
@@ -218,8 +218,8 @@ public class Registration(CustomItemService custom, TemplateTable db, BotTable b
         config.Fence.Blacklist.Add(Stock.Id); // reserve fresh stock for the exchange
         Stock.Add(dealers[Traders.PEACEKEEPER].Assort, false);
         Hooks.Init(rates, inventory, items, traders, http);
-        Hooks.Bind(new Harmony("nork.gpod.server.416"));
-        log.Info("[gPod] nana 7 registered / SPT 4.1.6");
+        Hooks.Bind(new Harmony("nork.gpod.server"));
+        log.Info("[gPod] nana 7 registered / SPT 4.1.x");
         return Task.CompletedTask;
     }
 }
@@ -314,7 +314,7 @@ public class Supply(TemplateTable db, FenceService fence, RagfairOfferService ma
 {
     public Task OnLoadAsync(CancellationToken token)
     {
-        db.Prices[Stock.Id] = 450000; // SPT 4.1.6 adds generated prices to the custom price set on registration.
+        db.Prices[Stock.Id] = 450000; // SPT adds generated prices to the custom price set on registration.
         Stock.Add(fence.GetMainFenceAssort(), true);
         var count = market.GetOffersOfType(Stock.Id)?.Count(x => x.CreatedBy == OfferCreator.FakePlayer) ?? 0;
         for (var i = count; i < 5; i++)

@@ -3,13 +3,13 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path $SPT).Path
 Set-Location $PSScriptRoot
 if (-not (Test-Path "$root/BepInEx/core/0Harmony.dll") -or -not (Test-Path "$root/EscapeFromTarkov_Data/Managed/UnityEngine.CoreModule.dll")) {
-    throw 'Set -SPT to the root of your SPT 4.1.6 installation.'
+    throw 'Set -SPT to the root of your SPT 4.1.x installation.'
 }
 New-Item -ItemType Directory -Force -Path refs | Out-Null
-if (-not (Test-Path refs/hollowed.dll)) {
-    Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/SP-Tushonka/modules/4.1.6/Shared/Hollowed/hollowed.dll' -OutFile refs/hollowed.dll
+if (-not (Test-Path refs/hollowed-4.1.0.dll)) {
+    Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/SP-Tushonka/modules/4.1.0/project/Shared/Hollowed/hollowed.dll' -OutFile refs/hollowed-4.1.0.dll
 }
-if ((Get-FileHash refs/hollowed.dll -Algorithm SHA256).Hash -ne '8E29BF643BA75530C82BD749D2814F3A45487257D4E9C544754C46E3A12D532D') {
+if ((Get-FileHash refs/hollowed-4.1.0.dll -Algorithm SHA256).Hash -ne 'E40F6E470CD3C09E827900EFE98BB490920E97CAE962880DCA23DDF2A78E501C') {
     throw 'SPT reference version mismatch'
 }
 dotnet build Server/gPod.Server.csproj -c Release
