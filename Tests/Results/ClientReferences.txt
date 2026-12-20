@@ -1,0 +1,35 @@
+BepInEx 19
+UnityEngine.AudioModule 21
+UnityEngine.CoreModule 111
+UnityEngine.UnityWebRequestModule 8
+UnityEngine.UnityWebRequestAudioModule 3
+UnityEngine.ImageConversionModule 1
+Assembly-CSharp 29
+UnityEngine.IMGUIModule 37
+UnityEngine.UIModule 5
+0Harmony 7
+TagLibSharp 6
+247 resolved, 0 errors
+OK EFT.GameWorld.OnGameStarted
+OK EFT.GameWorld.Dispose
+OK EFT.Player.OnDead
+OK EFT.UI.GUISounds.set_BackgroundMusicActive
+OK EFT.UI.BattleStancePanel.Show
+OK EFT.UI.ItemUiContext.ShowContextMenu
+OK EFT.UI.InventoryScreen.Close
+OK EFT.Trading.Trader.GetUserItemPrice
+OK EFT.Trading.Trader.GetAssortmentPrice
+OK EFT.Trading.Assortment.CanPrepareItemToSell
+OK ItemIconCreator.GetItemIcon
+OK EFT.AssetsManager.AssetPoolObject.OnGetFromPool
+OK EFT.UI.SimpleContextMenu.Close
+OK EFT.UI.InteractionButtonsContainer.CreateDynamicContextButton
+OK EFT.UI.ItemUiContext.get_ContextMenu
+OK EFT.UI.ItemUiContext._inventoryController
+OK EFT.UI.SimpleContextMenu._interactionButtonsContainer
+OK EFT.Trading.Assortment._traderId
+OK 6 object factory overloads
+24 dynamic targets located in SPT 4.1.6 API metadata
+OK private filter callback and EQ processor have no Unity API calls
+Client 1.0.0.0
+Server 1.0.0.0

@@ -1,0 +1,66 @@
+OK client creates Music + Presets
+OK full mp3 / Группа  ·  Сборник  ·  Трек
+OK noalbum mp3 / Песня #7 noalbum.mp3
+OK bare mp3 / Песня #7 bare.mp3
+OK full ogg / Группа  ·  Сборник  ·  Трек
+OK noalbum ogg / Песня #7 noalbum.ogg
+OK bare ogg / Песня #7 bare.ogg
+OK full wav / Группа  ·  Сборник  ·  Трек
+OK noalbum wav / Песня #7 noalbum.wav
+OK bare wav / Песня #7 bare.wav
+OK delay while copying
+OK library filtering + uppercase
+OK corrupt file metadata
+OK timeline
+OK quotes
+OK 495 currency conversions
+OK manual scan cannot bypass copy delay
+OK growing file stays pending
+OK writer lock prevents partial import
+OK new track once, then unchanged
+OK replacement with same name
+OK renamed temporary file excluded
+OK deleted Music directory restored
+OK path collision handled without overwrite
+OK automatic recovery after folder access failure
+OK 1000 files in one batch, no duplicate imports
+OK shuffle, eight complete cycles at 1/2/3/10/100/550 tracks, back and forward
+OK shuffle history survives path reorder
+OK AIMP utf-8 / Band0, 10/18/20, decimal comma/point, malformed skipped
+OK AIMP utf-16 / Band0, 10/18/20, decimal comma/point, malformed skipped
+OK AIMP utf-16BE / Band0, 10/18/20, decimal comma/point, malformed skipped
+OK EQF name fallback, polarity, preamp
+OK EQ config round trip and invalid fallback
+OK auto-discovery, one warning for malformed Q1
+OK preset removal
+OK external Winamp.q1 (18 presets) matches classical.eqf
+OK AIMP external INI forum-20.ini
+OK AIMP external INI forum-18.ini
+OK 1 kHz @ 44100 Hz, -6.000 dB, silent right channel
+OK 1 kHz @ 44100 Hz, 6.000 dB, silent right channel
+OK 1 kHz @ 48000 Hz, -6.000 dB, silent right channel
+OK 1 kHz @ 48000 Hz, 6.000 dB, silent right channel
+OK 1 kHz @ 96000 Hz, -6.000 dB, silent right channel
+OK 1 kHz @ 96000 Hz, 6.000 dB, silent right channel
+OK 64 EQ stress combinations, limiter, independent sources and bypass
+OK steady-state DSP allocated 0 managed bytes in 50 calls
+OK EFT background music suppressed
+OK restored on pause or stop
+OK preserve an initially silent menu
+OK suppress delayed menu restart
+OK restore last game request
+OK no restart after game requests silence
+Playback logic simulation (test doubles for Unity, BepInEx and GUISounds)
+OK cancel pending request without stale caption
+OK published tags on current request only
+OK automatic insertion before current track preserves clip, position and selection
+OK pause persists while library grows
+OK repeat on actual playback end
+OK playing track removed, next available clip selected
+OK bad file skipped despite repeat
+OK missing owned item prevents playback
+OK ownership lost during load
+OK 25 rapid skips and session teardown, no pending handles
+OK all damaged tracks stop after one pass
+OK EQ saved; original preset unchanged
+OK all requests released

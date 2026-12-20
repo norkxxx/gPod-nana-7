@@ -1,0 +1,173 @@
+SPT 4.1.6 / isolated server integration checks
+
+Mod: gPod nana 7 version: 1.0.0 (GUID: nork.gpod.nana7 | targets SPT: =4.1.6) 
+First start, Music and Presets created
+Begin
+Registered gpod_nana_7 1x1 0.031 kg, Superrare / 450000
+gPod nana 7 // Плеер пережил двух хозяев, три вайпа и стирку в кармане разгрузки. Последний владелец успел поставить «Тихий выход» на повтор. Судя по дырке в его шлеме, припев заглушил шаги.
+
+В инвентаре нажмите ПКМ по плееру и выберите «Управление».
+lot 5449016a4bdc2d6f028b456f 457000 cost=457000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3339 cost=404019 RUB qty=1
+lot 569668774bdc2da2298b4568 3149 cost=421966 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 401000 cost=401000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 457000 cost=457000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 430000 cost=430000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3529 cost=427009 RUB qty=1
+lot 569668774bdc2da2298b4568 3284 cost=440056 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 417000 cost=417000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 403000 cost=403000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3570 cost=431970 RUB qty=1
+lot 569668774bdc2da2298b4568 3388 cost=453992 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 497000 cost=497000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 445000 cost=445000 RUB qty=1
+lots 14, min 401000 max 497000 mean 434715.14285714284
+PK barter 6930e705d49f0071a9d00379 573477e124597737dd42e191 x1 + 590a3efd86f77437d351a25b x1 + 5d1b2fa286f77425227d1674 x1
+Fence barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Fence refresh barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Fence full restock barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Buyer: Prapor allows=True deniedCategory=False
+Buyer: Therapist allows=True deniedCategory=False
+Buyer: Fence allows=True deniedCategory=False
+Buyer: Skier allows=True deniedCategory=False
+Buyer: Peacekeeper allows=True deniedCategory=False
+Buyer: Mechanic allows=True deniedCategory=False
+Buyer: Ragman allows=True deniedCategory=False
+Buyer: Jaeger allows=True deniedCategory=False
+Buyer: Arena allows=True deniedCategory=False
+loot (loose checked on Factory night only): 7 matching static pools, 3 loose, 33 bot pools
+Test profile created
+Profile Fence barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Profile PK barter 6930e705d49f0071a9d00379 573477e124597737dd42e191 x1 + 590a3efd86f77437d351a25b x1 + 5d1b2fa286f77425227d1674 x1
+sold to Skier, paid 470 x 569668774bdc2da2298b4568 = 62980 RUB, removed=True, warns=0
+sold to Peacekeeper, paid 550 x 5696686a4bdc2da3298b456a = 66550 RUB, removed=True, warns=0
+sold to Mechanic, paid 70000 x 5449016a4bdc2d6f028b456f = 70000 RUB, removed=True, warns=0
+sold to Fence, paid 40000 x 5449016a4bdc2d6f028b456f = 40000 RUB, removed=True, warns=0
+sold to Jaeger, paid 45000 x 5449016a4bdc2d6f028b456f = 45000 RUB, removed=True, warns=0
+sold to Therapist, paid 59500 x 5449016a4bdc2d6f028b456f = 59500 RUB, removed=True, warns=0
+sold to Prapor, paid 48000 x 5449016a4bdc2d6f028b456f = 48000 RUB, removed=True, warns=0
+sold to Ragman, paid 52500 x 5449016a4bdc2d6f028b456f = 52500 RUB, removed=True, warns=0
+sold to Arena, paid 55000 x 5449016a4bdc2d6f028b456f = 55000 RUB, removed=True, warns=0
+trade Fence: received=1 paid=3 warnings=0
+trade Peacekeeper: received=1 paid=3 warnings=0
+flea 5449016a4bdc2d6f028b456f: received=1 paid=457000 quote=457000 warnings=0
+flea 5696686a4bdc2da3298b456a: received=1 paid=3339 quote=3339 warnings=0
+flea 569668774bdc2da2298b4568: received=1 paid=3149 quote=3149 warnings=0
+Mixed Skier basket rejected, both items kept
+COMPLETE
+
+
+Mod: gPod nana 7 version: 1.0.0 (GUID: nork.gpod.nana7 | targets SPT: =4.1.6) 
+Restart, MP3 and Winamp.q1 checksums preserved
+Begin
+Registered gpod_nana_7 1x1 0.031 kg, Superrare / 450000
+gPod nana 7 // Плеер пережил двух хозяев, три вайпа и стирку в кармане разгрузки. Последний владелец успел поставить «Тихий выход» на повтор. Судя по дырке в его шлеме, припев заглушил шаги.
+
+В инвентаре нажмите ПКМ по плееру и выберите «Управление».
+lot 5449016a4bdc2d6f028b456f 465000 cost=465000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 4091 cost=495011 RUB qty=1
+lot 569668774bdc2da2298b4568 3396 cost=455064 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 445000 cost=445000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 487000 cost=487000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 402000 cost=402000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3496 cost=423016 RUB qty=1
+lot 569668774bdc2da2298b4568 3537 cost=473958 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 408000 cost=408000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 438000 cost=438000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3893 cost=471053 RUB qty=1
+lot 569668774bdc2da2298b4568 3455 cost=462970 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 461000 cost=461000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 434000 cost=434000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 477000 cost=477000 RUB qty=1
+lots 18, min 402000 max 495011 mean 452615.27777777775
+PK barter 6930e705d49f0071a9d00379 573477e124597737dd42e191 x1 + 590a3efd86f77437d351a25b x1 + 5d1b2fa286f77425227d1674 x1
+Fence barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Fence refresh barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Fence full restock barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Buyer: Prapor allows=True deniedCategory=False
+Buyer: Therapist allows=True deniedCategory=False
+Buyer: Fence allows=True deniedCategory=False
+Buyer: Skier allows=True deniedCategory=False
+Buyer: Peacekeeper allows=True deniedCategory=False
+Buyer: Mechanic allows=True deniedCategory=False
+Buyer: Ragman allows=True deniedCategory=False
+Buyer: Jaeger allows=True deniedCategory=False
+Buyer: Arena allows=True deniedCategory=False
+loot (loose checked on Factory night only): 7 matching static pools, 3 loose, 33 bot pools
+Test profile created
+Profile Fence barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Profile PK barter 6930e705d49f0071a9d00379 573477e124597737dd42e191 x1 + 590a3efd86f77437d351a25b x1 + 5d1b2fa286f77425227d1674 x1
+sold to Skier, paid 470 x 569668774bdc2da2298b4568 = 62980 RUB, removed=True, warns=0
+sold to Peacekeeper, paid 550 x 5696686a4bdc2da3298b456a = 66550 RUB, removed=True, warns=0
+sold to Mechanic, paid 70000 x 5449016a4bdc2d6f028b456f = 70000 RUB, removed=True, warns=0
+sold to Fence, paid 40000 x 5449016a4bdc2d6f028b456f = 40000 RUB, removed=True, warns=0
+sold to Jaeger, paid 45000 x 5449016a4bdc2d6f028b456f = 45000 RUB, removed=True, warns=0
+sold to Therapist, paid 59500 x 5449016a4bdc2d6f028b456f = 59500 RUB, removed=True, warns=0
+sold to Prapor, paid 48000 x 5449016a4bdc2d6f028b456f = 48000 RUB, removed=True, warns=0
+sold to Ragman, paid 52500 x 5449016a4bdc2d6f028b456f = 52500 RUB, removed=True, warns=0
+sold to Arena, paid 55000 x 5449016a4bdc2d6f028b456f = 55000 RUB, removed=True, warns=0
+trade Fence: received=1 paid=3 warnings=0
+trade Peacekeeper: received=1 paid=3 warnings=0
+flea 5449016a4bdc2d6f028b456f: received=1 paid=465000 quote=465000 warnings=0
+flea 5696686a4bdc2da3298b456a: received=1 paid=4091 quote=4091 warnings=0
+flea 569668774bdc2da2298b4568: received=1 paid=3396 quote=3396 warnings=0
+Mixed Skier basket rejected, both items kept
+COMPLETE
+
+
+Mod: gPod nana 7 version: 1.0.0 (GUID: nork.gpod.nana7 | targets SPT: =4.1.6) 
+File blocks Music path, warning logged and server continues
+Begin
+Registered gpod_nana_7 1x1 0.031 kg, Superrare / 450000
+gPod nana 7 // Плеер пережил двух хозяев, три вайпа и стирку в кармане разгрузки. Последний владелец успел поставить «Тихий выход» на повтор. Судя по дырке в его шлеме, припев заглушил шаги.
+
+В инвентаре нажмите ПКМ по плееру и выберите «Управление».
+lot 5449016a4bdc2d6f028b456f 461000 cost=461000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 4050 cost=490050 RUB qty=1
+lot 569668774bdc2da2298b4568 3246 cost=434964 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 433000 cost=433000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 454000 cost=454000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 477000 cost=477000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3942 cost=476982 RUB qty=1
+lot 569668774bdc2da2298b4568 3157 cost=423038 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 453000 cost=453000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 469000 cost=469000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3653 cost=442013 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 471000 cost=471000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 451000 cost=451000 RUB qty=1
+lot 5449016a4bdc2d6f028b456f 444000 cost=444000 RUB qty=1
+lot 5696686a4bdc2da3298b456a 3512 cost=424952 RUB qty=1
+lots 21, min 404000 max 497944 mean 452663.5714285714
+PK barter 6930e705d49f0071a9d00379 573477e124597737dd42e191 x1 + 590a3efd86f77437d351a25b x1 + 5d1b2fa286f77425227d1674 x1
+Fence barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Fence refresh barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Fence full restock barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Buyer: Prapor allows=True deniedCategory=False
+Buyer: Therapist allows=True deniedCategory=False
+Buyer: Fence allows=True deniedCategory=False
+Buyer: Skier allows=True deniedCategory=False
+Buyer: Peacekeeper allows=True deniedCategory=False
+Buyer: Mechanic allows=True deniedCategory=False
+Buyer: Ragman allows=True deniedCategory=False
+Buyer: Jaeger allows=True deniedCategory=False
+Buyer: Arena allows=True deniedCategory=False
+loot (loose checked on Factory night only): 7 matching static pools, 3 loose, 33 bot pools
+Test profile created
+Profile Fence barter 6930e705d49f0071a9d00378 5d1b304286f774253763a528 x1 + 5af0561e86f7745f5f3ad6ac x1 + 56742c324bdc2d150f8b456d x1
+Profile PK barter 6930e705d49f0071a9d00379 573477e124597737dd42e191 x1 + 590a3efd86f77437d351a25b x1 + 5d1b2fa286f77425227d1674 x1
+sold to Skier, paid 470 x 569668774bdc2da2298b4568 = 62980 RUB, removed=True, warns=0
+sold to Peacekeeper, paid 550 x 5696686a4bdc2da3298b456a = 66550 RUB, removed=True, warns=0
+sold to Mechanic, paid 70000 x 5449016a4bdc2d6f028b456f = 70000 RUB, removed=True, warns=0
+sold to Fence, paid 40000 x 5449016a4bdc2d6f028b456f = 40000 RUB, removed=True, warns=0
+sold to Jaeger, paid 45000 x 5449016a4bdc2d6f028b456f = 45000 RUB, removed=True, warns=0
+sold to Therapist, paid 59500 x 5449016a4bdc2d6f028b456f = 59500 RUB, removed=True, warns=0
+sold to Prapor, paid 48000 x 5449016a4bdc2d6f028b456f = 48000 RUB, removed=True, warns=0
+sold to Ragman, paid 52500 x 5449016a4bdc2d6f028b456f = 52500 RUB, removed=True, warns=0
+sold to Arena, paid 55000 x 5449016a4bdc2d6f028b456f = 55000 RUB, removed=True, warns=0
+trade Fence: received=1 paid=3 warnings=0
+trade Peacekeeper: received=1 paid=3 warnings=0
+flea 5449016a4bdc2d6f028b456f: received=1 paid=461000 quote=461000 warnings=0
+flea 5696686a4bdc2da3298b456a: received=1 paid=4050 quote=4050 warnings=0
+flea 569668774bdc2da2298b4568: received=1 paid=3246 quote=3246 warnings=0
+Mixed Skier basket rejected, both items kept
+COMPLETE
