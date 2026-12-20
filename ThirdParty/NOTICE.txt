@@ -1,0 +1,9 @@
+TagLibSharp 2.3.0 (unmodified, separate .NET assembly)
+Copyright by the TagLib# authors and contributors. See AUTHORS in the source archive.
+SPDX-License-Identifier LGPL-2.1-only
+https://www.nuget.org/packages/TagLibSharp/2.3.0
+https://github.com/mono/taglib-sharp/tree/TaglibSharp-2.3.0.0
+The source for the library and its build files are in TagLibSharp-2.3.0-source.zip.
+You can replace the standalone TagLibSharp.dll with a compatible modified library.
+Use dotnet build src/TaglibSharp/TaglibSharp.csproj -p:SignAssembly=false -p:GeneratePackageOnBuild=false -f netstandard2.0
+This software is provided without warranty. See LGPL-2.1.txt for the license.
