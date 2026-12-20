@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Version>1.0.0</Version>
+    <AssemblyName>gPod</AssemblyName>
+    <Managed Condition="'$(Managed)'==''">$(SPT)/EscapeFromTarkov_Data/Managed</Managed>
+    <Core Condition="'$(Core)'==''">$(SPT)/BepInEx/core</Core>
+    <EftRef Condition="'$(EftRef)'==''">$(MSBuildProjectDirectory)/../refs/hollowed.dll</EftRef>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared.cs"/>
+    <Reference Include="Assembly-CSharp" HintPath="$(EftRef)" Private="false"/>
+    <Reference Include="BepInEx" HintPath="$(Core)/BepInEx.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(Core)/0Harmony.dll" Private="false"/>
+    <Reference Include="$(Managed)/UnityEngine*.dll" Private="false"/>
+    <PackageReference Include="TagLibSharp" Version="[2.3.0]"/>
+  </ItemGroup>
+</Project>
