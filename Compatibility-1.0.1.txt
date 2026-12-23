@@ -1,0 +1,107 @@
+gPod nana 7 v1.0.1 | SPT 4.1.x compatibility checks
+
+4K RU/EN client, version unchanged
+gPod.dll         3523079a9580ba86c5069b960dabcb73a6eb2420a774cfb63dcac121f4c4069f
+gPod.Server.dll  unchanged from the initial 1.0.1 archive
+.NET SDK 10.0.405, Unity 2022.3.43 reference modules and BepInEx 5.4.23.5
+Client release builds against 4.1.0 and 4.1.7 API references passed.
+The update ships the 4.1.0 reference build.
+
+Static checks on the shipped client
+Icon 1254x1254 -> 60x60 nontransparent x=1-58, y=1-58
+4.1.0 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.1 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.2 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.3 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.4 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.5 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.6 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.7 client 1.0.1: 274 static members, 24 hook targets OK
+
+94 checks passed in Tests/Tracks.csproj with FFmpeg and no optional fixtures.
+19 range checks passed in Tests/Compatibility with the 4.1.0 Core reference.
+62 additional checks passed in a local test harness using simulated Unity GUI
+events. The stopped panel, localized labels, menu placement and raid HUD
+preview were checked at 1280x720, 1920x1080, 2560x1440, 3440x1440 and 3840x2160.
+Cases also covered the two offset groups, reset and save, menu playback,
+Home, Back, EQ, playback failure recovery and closing the player.
+The local GUI harness is separate from the repository suites.
+These tests use simulated Unity objects and locale codes. Live EFT, actual
+language changes, Harmony patches and rendering still need a gameplay check.
+
+Initial 1.0.1 package (historical results follow)
+Release binary SHA-256
+gPod.Server.dll  ab8ee8280cbcb148882ed1b4cb0e61ff3ceb0975a3dedf91dd59913f728f5f8c
+gPod.dll         20d81cb55ba8deab36f372ee4cd3bd1ed05b011790b91365a2fa7dc5eaf9a59d
+
+Linux startup with the same server DLL and no other user mods
+4.1.0 / 4.1.1: local hosts built from the SP-Tushonka/server-csharp release tags.
+The two hosts used Core built from the matching tag and matching version properties.
+All 14 LFS database files per tag were verified against their Git LFS SHA-256 IDs.
+4.1.2: sp-tarkov/build release. 4.1.3 through 4.1.7: SP-Tushonka/build releases.
+Pass requires the host version banner, mod load, item registration, Music and
+Presets directories and the final server started message.
+PASS 4.1.0 | loaded 1.0.1 | registered | folders present | started
+PASS 4.1.1 | loaded 1.0.1 | registered | folders present | started
+PASS 4.1.2 | loaded 1.0.1 | registered | folders present | started
+PASS 4.1.3 | loaded 1.0.1 | registered | folders present | started
+PASS 4.1.4 | loaded 1.0.1 | registered | folders present | started
+PASS 4.1.5 | loaded 1.0.1 | registered | folders present | started
+PASS 4.1.6 | loaded 1.0.1 | registered | folders present | started
+PASS 4.1.7 | loaded 1.0.1 | registered | folders present | started
+
+Upgrade test on SPT 4.1.7
+Reproduced 1.0.0 rejection on the exact =4.1.6 constraint.
+Extracted the 1.0.1 install ZIP over the previous installation.
+PASS 1.0.1 loaded, registered, reached server ready. Existing test files in
+Music and Presets and the BepInEx configuration marker were byte-identical.
+
+Server metadata with SPT SemanticVersioningSemVer
+gPod 1.0.1 | Core 4.1.0.0 | SPT >=4.1.0 <4.2.0
+OK 4.1.0 accepted
+OK 4.1.1 accepted
+OK 4.1.2 accepted
+OK 4.1.3 accepted
+OK 4.1.4 accepted
+OK 4.1.5 accepted
+OK 4.1.6 accepted
+OK 4.1.7 accepted
+OK 4.1.8 accepted
+OK 4.1.10 accepted
+OK 4.1.99 accepted
+OK 4.1.999 accepted
+OK 4.1.99999999 accepted
+OK 4.1.7+build.40743 accepted
+OK 3.11.0 excluded
+OK 4.0.99 excluded
+OK 4.2.0 excluded
+OK 4.10.0 excluded
+OK 5.0.0 excluded
+
+Static API checks with Mono.Cecil
+Client: BepInEx, Harmony, Unity, TagLibSharp and game members, plus reflected
+mod targets. Game references from SP-Tushonka/modules for 4.1.0 through 4.1.6
+and EscapeFromTushonka.GameLibs 0.16.9.5-40743.2 for 4.1.7.
+Server: SPT member references in the matching NuGet packages and five Harmony
+method lookups per version.
+4.1.0 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.0 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+4.1.1 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.1 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+4.1.2 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.2 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+4.1.3 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.3 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+4.1.4 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.4 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+4.1.5 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.5 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+4.1.6 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.6 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+4.1.7 gPod.dll | 247 static references, 24 dynamic targets | 0 errors
+4.1.7 gPod.Server.dll | 162 static references, 5 dynamic targets | 0 errors
+
+Audio regression tests (Tests/Tracks.csproj, FFmpeg, no optional fixtures)
+62 checks passed. Unity playback and menu music use test doubles.
+Live EFT gameplay, UI, sound and model rendering were not exercised.
+Future patches can still change APIs. Synthetic versions exercise only the range.

@@ -19,7 +19,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Client build failed' }
 $plugin = 'release/BepInEx/plugins/gPod'
 $server = 'release/SPT_Runtime/user/mods/gPod'
 New-Item -ItemType Directory -Force -Path $plugin,$server | Out-Null
-Copy-Item 'Client/bin/Release/netstandard2.1/gPod.dll','Client/bin/Release/netstandard2.1/TagLibSharp.dll','Assets/face.png','Assets/icon.png','Assets/nana7.mesh' $plugin
+Copy-Item 'Client/bin/Release/netstandard2.1/gPod.dll','Client/bin/Release/netstandard2.1/TagLibSharp.dll','Assets/face.png','Assets/home-ru.png','Assets/home-en.png','Assets/icon.png','Assets/nana7.mesh' $plugin
 Copy-Item 'Server/bin/Release/net10.0/gPod.Server.dll' $server
 Copy-Item -Recurse -Force ThirdParty "$plugin/"
 Copy-Item 'gPod-README-RU.txt','gPod-README-EN.txt' 'release/'
