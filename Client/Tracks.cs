@@ -75,6 +75,39 @@ namespace Nana
             }
             return artist.Length > 0 && album.Length > 0 && title.Length > 0;
         }
+        internal void ClearCover() => Cover = null;
+
+        // Reject oversized images before allocating a Unity texture, including compressed images.
+        internal static bool FitsCover(byte[] data)
+        {
+            if (data == null || data.Length < 12 || data.Length > 4 * 1024 * 1024)
+                return false;
+            static bool Fits(int w, int h) => w > 0 && h > 0 && w <= 2048 && h <= 2048;
+            int U16(int i) => (data[i] << 8) | data[i + 1];
+            if (data.Length >= 33 && U16(0) == 0x8950 && U16(2) == 0x4e47 && U16(4) == 0x0d0a &&
+                U16(6) == 0x1a0a && U16(8) == 0 && U16(10) == 13 && U16(12) == 0x4948 && U16(14) == 0x4452)
+                return U16(16) == 0 && U16(20) == 0 && Fits(U16(18), U16(22));
+            if (U16(0) != 0xffd8)
+                return false;
+            int pos = 2;
+            while (pos + 4 <= data.Length && data[pos] == 255)
+            {
+                while (pos < data.Length && data[pos] == 255)
+                    pos++;
+                if (pos + 3 > data.Length)
+                    return false;
+                int marker = data[pos++];
+                if (marker == 0xda || marker == 0xd9)
+                    return false;
+                int size = U16(pos);
+                if (size < 2 || pos + size > data.Length)
+                    return false;
+                if (marker == 0xc0 || marker == 0xc1 || marker == 0xc2)
+                    return size >= 8 && Fits(U16(pos + 5), U16(pos + 3));
+                pos += size;
+            }
+            return false;
+        }
         public void Tags()
         {
             Title = Caption = Name;
@@ -88,19 +121,25 @@ namespace Nana
                     using var f = TagLib.File.Create(File, TagLib.ReadStyle.None);
                     if (File.EndsWith(".mp3", StringComparison.OrdinalIgnoreCase))
                     {
-                        var pictures = f.Tag.Pictures;
-                        if (pictures != null)
-                            foreach (var picture in pictures)
+                        try
+                        {
+                            foreach (var picture in f.Tag.Pictures ?? Array.Empty<TagLib.IPicture>())
                             {
-                                if (picture?.Data == null) continue;
-                                var bytes = picture.Data.Data;
-                                if (bytes != null && bytes.Length >= 8 && bytes.Length <= 4 * 1024 * 1024)
+                                var data = picture?.Data;
+                                if (data == null || data.Count > 4 * 1024 * 1024)
+                                    continue;
+                                var bytes = data.Data;
+                                if (!FitsCover(bytes))
+                                    continue;
+                                if (picture.Type == TagLib.PictureType.FrontCover)
                                 {
-                                    bool png = bytes[0] == 137 && bytes[1] == 80 && bytes[2] == 78 && bytes[3] == 71;
-                                    bool jpg = bytes[0] == 255 && bytes[1] == 216 && bytes[2] == 255;
-                                    if (png || jpg) { Cover = bytes; break; }
+                                    Cover = bytes;
+                                    break;
                                 }
+                                Cover ??= bytes;
                             }
+                        }
+                        catch (Exception) { Cover = null; }
                     }
                     artist = Clean(f.Tag.JoinedPerformers);
                     if (artist.Length == 0)

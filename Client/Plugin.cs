@@ -25,13 +25,14 @@ namespace Nana
         internal Panel panel;
         internal DeviceModel model;
         internal RectTransform anchor;
-        readonly GameMusic music = new GameMusic();
         static readonly FieldInfo ContextInventory = AccessTools.Field(typeof(ItemUiContext), "_inventoryController");
         Inventory home;
         Player player;
         bool raid;
         string device;
         float nextCheck;
+        bool languageError;
+        internal void LogMusic(string msg) => Logger.LogInfo(msg);
         internal void Warn(string msg) => Logger.LogWarning(msg);
         internal static bool IsPod(Item item) => item != null && item.StringTemplateId == Pod.Id;
         void Awake()
@@ -45,7 +46,7 @@ namespace Nana
                 Hook(typeof(GameWorld), "OnGameStarted", nameof(WorldStarted));
                 Hook(typeof(GameWorld), "Dispose", nameof(WorldDisposed), true);
                 Hook(typeof(Player), "OnDead", nameof(Death), true);
-                Hook(typeof(GUISounds), "set_BackgroundMusicActive", nameof(Background), true);
+                Hook(typeof(GUISounds), "PlayMenuBackgroundMusic", nameof(Background));
                 Hook(typeof(BattleStancePanel), "Show", nameof(Stance));
                 Hook(typeof(ItemUiContext), "ShowContextMenu", nameof(Menu));
                 Hook(typeof(InventoryScreen), "Close", nameof(Closed));
@@ -65,7 +66,7 @@ namespace Nana
                         Install(m, nameof(VisualAsync), false);
                 }
                 Hook(typeof(EFT.AssetsManager.AssetPoolObject), "OnGetFromPool", nameof(ResetModel), true);
-                Logger.LogInfo("gPod nana 7 | 1.0.1 | SPT 4.1.x | Auto-scan Music + Presets");
+                Logger.LogInfo("gPod nana 7 | 1.0.1 | SPT 4.1.x | Auto-scan Music + Presets | 4K face | RU/EN | menu + raid HUD | EFT MusicVolume sync | Direct output");
             }
             catch (Exception e) { Logger.LogError(e); enabled = false; }
         }
@@ -88,10 +89,10 @@ namespace Nana
             }
             catch (Exception e) { Logger.LogError("Patch " + handler + " failed: " + e); }
         }
-        static void Background(GUISounds __instance, ref bool __0)
+        static void Background(GUISounds __instance)
         {
-            if (app)
-                app.music.Requested(__instance, ref __0);
+            if (app && app.enabled && app.deck != null && app.deck.SuppressMusic)
+                app.deck.SyncMusic(__instance);
         }
         static void WorldStarted(GameWorld __instance)
         {
@@ -173,6 +174,20 @@ namespace Nana
             return player && player.HealthController != null && player.HealthController.IsAlive && Contains(player.Equipment, id);
         }
         internal bool OwnsDevice() => Has(device);
+        void ReadGameLanguage()
+        {
+            try
+            {
+                UiText.SetCulture(EFT.LocalizationManager.Instance?.Culture);
+                languageError = false;
+            }
+            catch (Exception ex)
+            {
+                if (!languageError)
+                    Warn("Game language unavailable: " + ex.Message);
+                languageError = true;
+            }
+        }
         static void Menu(object __instance, ItemContext __0)
         {
             if (!app || !app.enabled || __0 == null)
@@ -184,6 +199,7 @@ namespace Nana
                     return;
                 if (!app.FindOwner(item, __instance))
                     return;
+                app.ReadGameLanguage();
                 var menu = AccessTools.Property(typeof(ItemUiContext), "ContextMenu").GetValue(__instance);
                 var buttons = AccessTools.Field(typeof(SimpleContextMenu), "_interactionButtonsContainer").GetValue(menu);
                 var add = AccessTools.Method(typeof(InteractionButtonsContainer), "CreateDynamicContextButton");
@@ -195,9 +211,9 @@ namespace Nana
                     if (app.device != item.Id)
                         app.deck.ResetSession();
                     app.device = item.Id;
-                    app.panel.Open();
+                    app.panel.Open(app.raid);
                 };
-                add.Invoke(buttons, new object[] { new DynamicContextInteraction("gPod.Manage", "УПРАВЛЕНИЕ  ·  gPod", show, app.model.Icon) });
+                add.Invoke(buttons, new object[] { new DynamicContextInteraction("gPod.Manage", UiText.Manage, show, app.model.Icon) });
             }
             catch (Exception e) { app.Warn("Inventory: " + e); }
         }
@@ -254,7 +270,7 @@ namespace Nana
             if (!IsPod(__0) || !app || app.model?.Icon == null)
                 return true;
             __1 = new IntVec2(1, 1);
-            __result = new ItemIcon(0x67070077) { Sprite = app.model.Icon };
+            __result = new ItemIcon(0x67070079) { Sprite = app.model.Icon };
             return false;
         }
         static void Visual(Item __0, GameObject __result)
@@ -263,8 +279,7 @@ namespace Nana
                 return;
             try
             {
-                // Temporary safety fallback: keep 2D item icon; do not mutate pooled 3D prefab.
-                // app.model?.Apply(__result);
+                app.model?.Apply(__result);
             }
             catch (Exception e) { app.Warn("Model: " + e.Message); }
         }
@@ -287,7 +302,6 @@ namespace Nana
         void StopDevice()
         {
             device = null;
-            music.Set(false);
             deck?.ResetSession();
             panel?.Close();
         }
@@ -314,11 +328,12 @@ namespace Nana
             if (!panel.Visible && !deck.Active)
             {
                 device = null;
-                music.Set(false);
                 return;
             }
             if (Time.unscaledTime >= nextCheck)
             {
+                if (panel.Visible)
+                    ReadGameLanguage();
                 nextCheck = Time.unscaledTime + (raid ? .20f : .8f);
                 if (!OwnsDevice())
                 {
@@ -329,13 +344,17 @@ namespace Nana
             if (panel.Visible && raid && (!player || !player.IsInventoryOpened))
                 panel.Close();
             deck.Update();
-            music.Set(deck.SuppressMusic);
+        }
+        void LateUpdate()
+        {
+            if (deck != null && deck.SuppressMusic)
+                deck.SyncMusic();
         }
         void OnGUI()
         {
             if (!enabled || panel == null || device == null)
                 return;
-            panel.Draw(raid && player && !player.IsInventoryOpened);
+            panel.Draw(raid, raid && (!player || player.IsInventoryOpened));
         }
         void OnDestroy()
         {

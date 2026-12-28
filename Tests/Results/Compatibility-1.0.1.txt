@@ -1,5 +1,86 @@
 gPod nana 7 v1.0.1 | SPT 4.1.x compatibility checks
 
+Direct output client, version 1.0.1
+gPod.dll         bb32a0704d4b70002fc2b0b29dec1521c90e6efd32db6a096b111d398afd58dc
+gPod.Server.dll  unchanged from the initial 1.0.1 archive
+.NET SDK 10.0.405, Unity 2022.3.43 reference modules and BepInEx 5.4.23.5
+The shipped build targets the SPT 4.1.0 client reference.
+
+Icon 1254x1254 -> 60x60 nontransparent x=1-58, y=1-58
+4.1.0 client 1.0.1: 293 static members, 24 hook targets OK
+4.1.1 client 1.0.1: 293 static members, 24 hook targets OK
+4.1.2 client 1.0.1: 293 static members, 24 hook targets OK
+4.1.3 client 1.0.1: 293 static members, 24 hook targets OK
+4.1.4 client 1.0.1: 293 static members, 24 hook targets OK
+4.1.5 client 1.0.1: 293 static members, 24 hook targets OK
+4.1.6 client 1.0.1: 293 static members, 24 hook targets OK
+4.1.7 client 1.0.1: 293 static members, 24 hook targets OK
+
+124 checks passed in Tests/Tracks.csproj with FFmpeg.
+19 checks passed in Tests/Compatibility.
+77 checks passed with simulated Unity GUI events in a local test harness.
+Cases include scroll isolation, RU/EN decimals, closed HUD and external changes.
+The production fader was tested at 44100, 48000 and 96000 Hz with 1, 2, 6 and
+8 channels. Checks included exact mute, smooth retargeting, post-EQ gain,
+full-level bypass and no per-buffer managed allocations at steady state.
+Unity, EFT and BepInEx objects were simulated. In-game audio and input
+capture still require a live EFT check.
+
+Previous MusicSync client, version 1.0.1
+gPod.dll         b904906fb935008a6ac851a1d694098f4b4437ba29542bed3a304d1b58bc3992
+gPod.Server.dll  unchanged from the initial 1.0.1 archive
+.NET SDK 10.0.405, Unity 2022.3.43 reference modules and BepInEx 5.4.23.5
+The shipped build targets the SPT 4.1.0 client reference.
+
+Icon 1254x1254 -> 60x60 nontransparent x=1-58, y=1-58
+4.1.0 client 1.0.1: 291 static members, 24 hook targets OK
+4.1.1 client 1.0.1: 291 static members, 24 hook targets OK
+4.1.2 client 1.0.1: 291 static members, 24 hook targets OK
+4.1.3 client 1.0.1: 291 static members, 24 hook targets OK
+4.1.4 client 1.0.1: 291 static members, 24 hook targets OK
+4.1.5 client 1.0.1: 291 static members, 24 hook targets OK
+4.1.6 client 1.0.1: 291 static members, 24 hook targets OK
+4.1.7 client 1.0.1: 291 static members, 24 hook targets OK
+
+110 checks passed in Tests/Tracks.csproj with FFmpeg.
+19 checks passed in Tests/Compatibility.
+64 additional checks passed with simulated Unity GUI events in a local
+harness separate from the repository. Audio tests cover bidirectional
+settings, delayed saves, zero, rapid changes, menu source restoration,
+source replacement, EQ isolation and loss of the audio host.
+Testing used simulated audio sources, mixer groups and settings.
+In-game routing, persistence and audible levels still require live EFT.
+
+Previous 4K RU/EN client, version unchanged
+gPod.dll         3523079a9580ba86c5069b960dabcb73a6eb2420a774cfb63dcac121f4c4069f
+gPod.Server.dll  unchanged from the initial 1.0.1 archive
+.NET SDK 10.0.405, Unity 2022.3.43 reference modules and BepInEx 5.4.23.5
+Client release builds against 4.1.0 and 4.1.7 API references passed.
+The update ships the 4.1.0 reference build.
+
+Static checks on the shipped client
+Icon 1254x1254 -> 60x60 nontransparent x=1-58, y=1-58
+4.1.0 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.1 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.2 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.3 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.4 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.5 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.6 client 1.0.1: 274 static members, 24 hook targets OK
+4.1.7 client 1.0.1: 274 static members, 24 hook targets OK
+
+94 checks passed in Tests/Tracks.csproj with FFmpeg and no optional fixtures.
+19 range checks passed in Tests/Compatibility with the 4.1.0 Core reference.
+62 additional checks passed in a local test harness using simulated Unity GUI
+events. The stopped panel, localized labels, menu placement and raid HUD
+preview were checked at 1280x720, 1920x1080, 2560x1440, 3440x1440 and 3840x2160.
+Cases also covered the two offset groups, reset and save, menu playback,
+Home, Back, EQ, playback failure recovery and closing the player.
+The local GUI harness is separate from the repository suites.
+These tests use simulated Unity objects and locale codes. Live EFT, actual
+language changes, Harmony patches and rendering still need a gameplay check.
+
+Initial 1.0.1 package (historical results follow)
 Release binary SHA-256
 gPod.Server.dll  ab8ee8280cbcb148882ed1b4cb0e61ff3ceb0975a3dedf91dd59913f728f5f8c
 gPod.dll         20d81cb55ba8deab36f372ee4cd3bd1ed05b011790b91365a2fa7dc5eaf9a59d

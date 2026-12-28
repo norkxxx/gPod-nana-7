@@ -1,0 +1,150 @@
+gPod nana 7 v1.0.1 · Direct · 2026-12-28
+SPT 4.1.0 baseline. Compiled against the pinned SPT game reference and Unity 2022.3 references.
+Local Release build. Checked against generated test tones, fake Unity playback and the SPT version matcher.
+No live game session or end-user audio is included in this report.
+6e8bd7a05dadb7dfc42b6dca38bee930fc1abad4a093cb183dc6465b0941e0a6  Client/bin/Release/netstandard2.1/gPod.dll
+dad93b152d55cf6a58b2037bcf9dd34b45d87761fe5ed61a232b3d4641d2a5d3  Client/bin/Release/netstandard2.1/TagLibSharp.dll
+565aedcfb67a562e2ded61b1ce5b070c00f9b8975c645e9df3ceeab13d78e658  Server/bin/Release/net10.0/gPod.Server.dll
+OK client creates Music + Presets
+OK full mp3 / Группа  ·  Сборник  ·  Трек
+OK noalbum mp3 / Песня #7 noalbum.mp3
+OK bare mp3 / Песня #7 bare.mp3
+OK full ogg / Группа  ·  Сборник  ·  Трек
+OK noalbum ogg / Песня #7 noalbum.ogg
+OK bare ogg / Песня #7 bare.ogg
+OK full wav / Группа  ·  Сборник  ·  Трек
+OK noalbum wav / Песня #7 noalbum.wav
+OK bare wav / Песня #7 bare.wav
+OK delay while copying
+OK library filtering + uppercase
+OK corrupt file metadata
+OK timeline
+OK quotes
+OK 495 currency conversions
+OK Russian controls for ru
+OK Russian controls for RU
+OK Russian controls for ru-RU
+OK Russian controls for ru_RU
+OK Russian controls for Russian
+OK retain selected language while game settings reload
+OK English controls for en
+OK English controls for en-US
+OK English controls for de
+OK English controls for fr
+OK English controls for tr
+OK English controls for russian-other
+OK translate built-in EQ labels only
+OK manual scan cannot bypass copy delay
+OK growing file stays pending
+OK writer lock prevents partial import
+OK new track once, then unchanged
+OK replacement with same name
+OK renamed temporary file excluded
+OK deleted Music directory restored
+OK path collision handled without overwrite
+OK automatic recovery after folder access failure
+OK 1000 files in one batch, no duplicate imports
+OK shuffle, eight complete cycles at 1/2/3/10/100/550 tracks, back and forward
+OK shuffle history survives path reorder
+OK AIMP utf-8 / Band0, 10/18/20, decimal comma/point, malformed skipped
+OK AIMP utf-16 / Band0, 10/18/20, decimal comma/point, malformed skipped
+OK AIMP utf-16BE / Band0, 10/18/20, decimal comma/point, malformed skipped
+OK EQF name fallback, polarity, preamp
+OK EQ config round trip and invalid fallback
+OK auto-discovery, one warning for malformed Q1
+OK preset removal
+OK 1 kHz @ 44100 Hz, -6.000 dB, silent right channel
+OK 1 kHz @ 44100 Hz, 6.000 dB, silent right channel
+OK 1 kHz @ 48000 Hz, -6.000 dB, silent right channel
+OK 1 kHz @ 48000 Hz, 6.000 dB, silent right channel
+OK 1 kHz @ 96000 Hz, -6.000 dB, silent right channel
+OK 1 kHz @ 96000 Hz, 6.000 dB, silent right channel
+OK 64 EQ stress combinations, limiter, independent sources and bypass
+OK steady-state DSP allocated 0 managed bytes in 50 calls
+OK direct output 44100 Hz, 1/2/6/8 channels, smooth up, down, reversal, mute, quiet, restart
+OK direct output 48000 Hz, 1/2/6/8 channels, smooth up, down, reversal, mute, quiet, restart
+OK direct output 96000 Hz, 1/2/6/8 channels, smooth up, down, reversal, mute, quiet, restart
+OK EQ off at full level preserves every sample of both channels
+OK local EQ followed by a single gain stage
+OK direct audio callback has no per-buffer managed allocations
+OK mute the actual menu track only, leave UI sounds and game fade state untouched
+OK direct output bypasses game mixer and listener effects, reads existing preference
+OK EFT slider reflected in gPod without double attenuation
+OK fine adjustment between native steps avoids redundant EFT writes
+OK commit once on close
+OK persist sub-step precision at the matching native step
+OK zero is silent on both controls
+OK full native range, no extra volume cap
+OK debounced writes after dragging
+OK latest drag value stays visible during async change
+OK async adjustment coalesces changes and saves the last step
+OK reapply mute after a menu fade
+OK release a source reused for interface audio
+OK late menu track and direct gPod remain separate
+OK restore only voices muted by the player
+OK direct output does not depend on the presence of the game mixer
+OK detach any mixer group added during a scene change
+OK 0.1 percentage point change does not cause an unnecessary settings save
+OK external mute takes priority over cached precision
+OK external change clears prior sub-step even after returning to old position
+OK first fine step stays audible without setting EFT to zero
+OK disabled audio callback fails silent
+OK filter resumes with previous fine value
+OK no full-volume burst while settings are missing
+OK MP3 with embedded front cover and Unicode metadata
+OK release artwork without losing caption
+OK oversized covers rejected
+OK JPEG header and truncated segment
+OK oversized JPEG height rejected
+OK old config cannot overwrite EFT on launch
+OK HUD, volume and settings before the first audio host
+OK cancel pending request without stale caption
+OK defer playback during decoder loading
+OK published tags on current request only
+OK Play mutes menu music and uses direct output
+OK destroyed GameObject cannot break timeline, volume or save
+OK destroyed host recreated with same clip, playback position, volume and local EQ
+OK recreate source without duplicating host
+OK reattach EQ without interrupting playback
+OK automatic insertion before current track preserves clip, position and selection
+OK pause restores EFT music
+OK paused track stays paused when host is lost
+OK pause persists while library grows
+OK resume suppresses EFT music again
+OK repeat on actual playback end
+OK removed track stops, next selection waits for user
+OK one decoder failure stops without scanning the playlist
+OK existing error and selected EQ follow game language without restarting audio
+OK early playback failure restores the menu
+OK interrupted playback is not a natural ending
+OK natural end advances once
+OK missing owned item prevents playback
+OK ownership lost during load
+OK session teardown releases game voices
+OK 25 rapid skips and session teardown, no pending handles
+OK loss of the entire host between sessions does not prevent Play
+OK repeated output loss stops on the selected track without a retry loop
+OK manual retry restores output after the recovery limit
+OK no automatic retries on a damaged library
+OK EQ saved; original preset unchanged
+OK imported EQ name survives reload even when it matches a built-in name
+OK all requests released
+OK 4.1.0 accepted
+OK 4.1.1 accepted
+OK 4.1.2 accepted
+OK 4.1.3 accepted
+OK 4.1.4 accepted
+OK 4.1.5 accepted
+OK 4.1.6 accepted
+OK 4.1.7 accepted
+OK 4.1.8 accepted
+OK 4.1.10 accepted
+OK 4.1.99 accepted
+OK 4.1.999 accepted
+OK 4.1.99999999 accepted
+OK 4.1.7+build.40743 accepted
+OK 3.11.0 excluded
+OK 4.0.99 excluded
+OK 4.2.0 excluded
+OK 4.10.0 excluded
+OK 5.0.0 excluded

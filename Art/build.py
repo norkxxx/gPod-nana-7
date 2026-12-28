@@ -149,10 +149,8 @@ b.ops.object.camera_add(location=(0,0,200));cam=S.camera=b.context.object;cam.da
 def render(name,w,h,scale,pos):
     cam.location=pos;aim(cam,(0,0,0));cam.data.ortho_scale=scale;S.render.resolution_x=w;S.render.resolution_y=h;S.render.resolution_percentage=100
     S.render.filepath=out+'/'+name+'.png'; b.ops.render.render(write_still=True)
-for o in boot:o.hide_render=True
-render('face',504,960,80,(0,0,200))
-for o in boot:o.hide_render=False
-render('icon',256,256,86,(-54,-52,180))
+# The inventory sprite is provided separately. The UI is built by display.py.
+# Rebuilding the world mesh must leave those UI files in place.
 a=b.data.objects.new('Front',None);b.context.collection.objects.link(a)
 z=b.data.objects.new('Reverse',None);b.context.collection.objects.link(z)
 for o in parts:

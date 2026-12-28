@@ -2,9 +2,10 @@ gPod nana 7  /  v1.0.1  /  SPT 4.1.x  /  EFT 0.16.9.5.40743
 
 The loader accepts SPT >=4.1.0 <4.2.0. Future patches may change APIs.
 
-UPDATE FROM 1.0.1
-Exit EFT and merge the entire client patch into the SPT root. Replace the DLL
-and both old textures, keeping both new home label textures with them.
+UPDATE FROM 1.0.1 WITH 4K RU/EN TEXTURES OR MUSICSYNC
+Close EFT. Extract the Direct patch into your SPT root and replace
+BepInEx/plugins/gPod/gPod.dll. Keep the four PNGs in place.
+For all other builds use the full archive.
 
 FULL INSTALL
 Close the client and server. Back up SPT_Runtime/user/profiles.
@@ -41,9 +42,23 @@ from any page. There are no global hotkeys.
 
 Use the player from your stash or gear outside a raid. In raid carry that
 specific gPod. Losing it, dying or leaving the raid stops playback.
-The game's background music is suppressed during playback. Its latest
-requested state is restored on pause or stop. Only the now-playing line
-appears above stamina during a raid. Outside raids the line sits above the
+
+EFT MUSIC VOLUME
+Drag the slider to change the level quickly. For adjustments of 0.1 percentage
+point, hover over the volume slider on the open player and use the mouse wheel.
+Closing gPod leaves scrolling to the game. The HUD never takes input.
+EFT receives the closest available level. Only zero mutes the audio.
+gPod remembers the fraction while the native setting matches. The game slider
+controls the player even with the window closed.
+
+The audio bypasses the game's music mixer, listener effects and reverb zones.
+The gPod EQ stays active. Volume changes smoothly with extra precision at low
+levels. Menu tracks and gPod can sound different at the same slider position.
+Pause or stop to hear menu music again. During playback, look for
+EFT MusicVolume sync | bus=direct in BepInEx/LogOutput.log.
+
+HUD
+The now-playing line appears above stamina during a raid. Outside raids the line sits above the
 SPT version. Use HUD to set both positions independently. Reset position
 affects only the selected view. Pause and Stop hide the line.
 

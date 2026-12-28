@@ -19,11 +19,17 @@ One install archive now covers the SPT 4.1.x line. Version 1.0.0 requested exact
 - HUD settings keep the player open. If the stance panel is unavailable, the preview falls back to the lower left. Playback controls stay in the inventory.
 - Long titles scroll and supported embedded MP3 covers appear beside the spectrum. A bad track stops playback so you can retry it or choose a different song.
 
+## Direct audio and shared volume
+
+- gPod uses a dedicated Unity output with local EQ. EFT's music mixer and listener effects are bypassed. Menu music still returns on pause or stop.
+- Hover over the volume slider on the open player and scroll for steps of 0.1 percentage point. The HUD has no mouse controls.
+- EFT receives the nearest supported music level. Its slider controls gPod even while the player is closed. A quadratic taper and sample-by-sample fades smooth level changes.
+
 ## Upgrade
 
-If 1.0.1 is installed, exit EFT and merge the entire client patch into the SPT root. This update includes one DLL and four PNG files. The version stays at 1.0.1. Check for `4K face | RU/EN | menu + raid HUD` in the BepInEx log.
+From the 4K RU/EN or MusicSync build of 1.0.1, close EFT and extract the Direct patch into the SPT root. It replaces only `BepInEx/plugins/gPod/gPod.dll`. Look for `EFT MusicVolume sync | Direct output` in the BepInEx log.
 
-For a new install or an upgrade from 1.0.0, close SPT and EFT. Back up `SPT_Runtime/user/profiles`. Extract the full archive next to `EscapeFromTarkov.exe`, merging both folders and replacing the existing mod files. Keep your Music, Presets and configuration. Start the server and look for `[gPod] nana 7 registered`.
+For all other builds, close SPT and EFT. Back up `SPT_Runtime/user/profiles`. Extract the full archive next to `EscapeFromTarkov.exe`, merging both folders and replacing the existing mod files. Keep your Music, Presets and configuration. Start the server and look for `[gPod] nana 7 registered`.
 
 ## Verification
 
